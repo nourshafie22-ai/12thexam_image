@@ -1,0 +1,96 @@
+{
+  "clip_model": "openai/clip-vit-base-patch32",
+  "image_count": 45,
+  "image_dimensions": 512,
+  "image_query": "Discord Activity networking proxy communication diagram",
+  "matches": [
+    {
+      "path": "images/activities/activity-instance-validation.jpg",
+      "sources": [
+        "developers/activities/development-guides/multiplayer-experience.mdx"
+      ],
+      "id": 1,
+      "similarity": 0.3426094353199005
+    },
+    {
+      "path": "images/activities/default_orientation_lock_state.png",
+      "sources": [
+        "developers/activities/development-guides/layout.mdx"
+      ],
+      "id": 8,
+      "similarity": 0.3149416744709015
+    },
+    {
+      "path": "images/tutorials/linked-roles-consent-dialog.png",
+      "sources": [
+        "developers/tutorials/configuring-app-metadata-for-linked-roles.mdx"
+      ],
+      "id": 36,
+      "similarity": 0.3138398230075836
+    }
+  ],
+  "skipped_images": [],
+  "image_agent_trace": {
+    "question": "Show me a diagram of how Discord Activities communicate with Discord.",
+    "thread": "image-test",
+    "expected_tools": [
+      "search_discord_docs"
+    ],
+    "calls": [
+      {
+        "id": "1a2e46a5-4365-46a2-8c8d-112005a83e45",
+        "tool": "search_discord_docs",
+        "arguments": {
+          "query": "Show me a diagram of how Discord Activities communicate with Discord."
+        }
+      }
+    ],
+    "tool_results": [
+      {
+        "id": "1a2e46a5-4365-46a2-8c8d-112005a83e45",
+        "tool": "search_discord_docs",
+        "result": "Source: developers/activities/design-patterns.mdx\nDistance: 0.4408\n[Activity Design Patterns]\nDiscord is a Global Audience\n- Consider supporting a multitude of languages and cultures to make your app more usable for all Discord users.\n\n---\n\nSource: developers/activities/design-patterns.mdx\nDistance: 0.4767\n[Activity Design Patterns]\nImplement Sharing\nDiscord is a social platform where users talk to each other. Sharing and invites lets your app live and engage in those shared spaces, making it visible and accessible to everyone not currently playing. Things like sharing and invites are important ways to reach into those private, shared spaces and attract other players.\n\n- The Embedded App SDK allows for sending an image or gif from within an Activity.\n    - Share photos or GIFs that capture moments of fun and memorable, or something to brag about. Don't make things shareable just to feature the activity.\n    - Sharing a high score alone may not be very engaging, but sharing a really good move made in a game, or a collaborative drawing that creates a memory is a conversation starter and may make others want to join in on the fun.\n    \nShared Moment from Chess in the Park\n\n---\n\nSource: developers/activities/overview.mdx\nDistance: 0.4904\n[Activities Overview]\nIntroduction\nBuilding Discord Activities\n\nActivities are web apps hosted in an iframe that use the Embedded App SDK to communicate with Discord clients. For an introduction to what Activities are, see the Activities platform page.\n\nThis section covers how Activities are built. You can explore real-world Activities by reading some of our developer case studies, or jump right into building using the resources below.\n\n   Build Your First Discord Activity \n    Follow the guide to build your first Activity using the Embedded App SDK.\n  \n   Development Patterns \n    Explore common development patterns and practices to make building Activities simpler.\n  \n   How Activities Work \n    Learn more about the lifecycle of Activities and how they run in Discord clients.\n\n---\n\n---\n\nSource: developers/activities/building-an-activity.mdx\nDistance: 0.4906\n[Building Your First Activity in Discord]\nIntroduction\nActivities are web-based games and apps that can be run within Discord. Activities are embedded in iframes within the Discord client, and can be launched from the App Launcher or when responding to interactions.\n\nIf this is your first time learning about Activities, check out the Activities Overview for more information and a collection of more advanced sample projects.\n\n---\n\nSource: developers/activities/how-activities-work.mdx\nDistance: 0.5066\n[How Activities Work]\nSample Code and Activity Lifecycle Diagram\nBelow is a minimal example of setting up the SDK. Please see our Sample Projects for more complete sample applications.\n\n```javascript\nimport {DiscordSDK} from '@discord/embedded-app-sdk';\nconst discordSdk = new DiscordSDK(YOUR_OAUTH2_CLIENT_ID);\n\nasync function setup() {\n  // Wait for READY payload from the discord client\n  await discordSdk.ready();\n\n  // Pop open the OAuth permission modal and request for access to scopes listed in scope array below\n  const {code} = await discordSdk.commands.authorize({\n    client_id: YOUR_OAUTH2_CLIENT_ID,\n    response_type: 'code',\n    state: '',\n    prompt: 'none',\n    scope: ['identify'],\n  });\n\n  // Retrieve an access_token from your application's server\n  const response = await fetch('/.proxy/api/token', {\n    method: 'POST',\n    headers: {\n      'Content-Type': 'application/json',\n    },\n    body: JSON.stringify({\n      code,\n    }),\n  });\n  const {access_token} = await response.json();\n\n  // Authenticate with Discord client (using the access_token)\n  auth = await discordSdk.commands.authenticate({\n    access_token,\n  });\n}\n```\n\nThis diagram illustrates the communication flow between your application and Discord in the sample code above.\n\nDiagram of how Activities communicate with Discord\n\nRelated documentation images (CLIP similarity):\nimages/activities/activity-instance-validation.jpg | Sources: developers/activities/development-guides/multiplayer-experience.mdx\nimages/activities/default_orientation_lock_state.png | Sources: developers/activities/development-guides/layout.mdx\nimages/activities/supported-platforms.png | Sources: developers/activities/development-guides/mobile.mdx"
+      }
+    ],
+    "answer": "```plaintext\n# 2023-10-05\n\nDiagram of how Activities communicate with Discord:\n\nThe communication flow between your application and Discord in an Activity follows these steps:\n\n1. The Activity is embedded in an iframe within the Discord client.\n2. The Embedded App SDK initializes and waits for a READY payload from the Discord client.\n3. The SDK triggers an OAuth permission modal to request access to scopes (e.g., 'identify').\n4. The client redirects to a server endpoint (via a proxy) to exchange the authorization code for an access token.\n5. The access token is used to authenticate the Activity with the Discord client via the SDK.\n\nThis flow is illustrated in the sample code and lifecycle diagram provided in the \"How Activities Work\" documentation.\n\nNote: The actual diagram is referenced in the documentation but not included in the current results. Relevant image paths are:\n- images/activities/activity-instance-validation.jpg\n- images/activities/default_orientation_lock_state.png\n- images/activities/supported-platforms.png\n```",
+    "tool_selection_passed": true
+  },
+  "status_agent_trace": {
+    "question": "Is Discord down right now? What is its service status?",
+    "thread": "status-test",
+    "expected_tools": [
+      "get_discord_status"
+    ],
+    "calls": [
+      {
+        "id": "cebabaf3-c4a0-44a2-aa90-0ee6a8a12448",
+        "tool": "get_discord_status",
+        "arguments": {}
+      }
+    ],
+    "tool_results": [
+      {
+        "id": "cebabaf3-c4a0-44a2-aa90-0ee6a8a12448",
+        "tool": "get_discord_status",
+        "result": "Overall: All Systems Operational\nChecked at: 2026-12-10T16:22:14.073008+00:00\nComponents:\nAPI: operational\nCloudFlare: operational\nDesktop: operational\nAtlanta: operational\nBrazil: operational\nMedia Proxy: operational\nTax Calculation Service: operational\niOS: operational\nCreator Payouts: operational\nGateway: operational\nAndroid: operational\nFrankfurt: operational\nHong Kong: operational\nPush Notifications: operational\nWeb: operational\nIndia: operational\nSearch: operational\nVoice: operational\nJapan: operational\nClient: operational\nNewark: operational\nRotterdam: operational\nThird-party: operational\nSingapore: operational\nServer Web Pages: operational\nSouth Africa: operational\nPayments: operational\nSouth Korea: operational\nMarketing Site: operational\nSydney: operational\nUS Central: operational\nUS East: operational\nUS South: operational\nUS West: operational\nWarsaw: operational\nActive incidents:\nNone reported\nSource: https://discordstatus.com/api/v2/summary.json"
+      }
+    ],
+    "answer": "```env\n# 2026-12-10\nNAME=DISCORD_STATUS\nVALUE=All Systems Operational\n```",
+    "tool_selection_passed": true
+  },
+  "app_test": {
+    "health": {
+      "status": "ok",
+      "indexed_images": 45
+    },
+    "page_http_status": 200,
+    "chat": {
+      "thread": "8608befa-86e2-4246-9085-75b065bfc024",
+      "answer": "The Gateway Close Event code for Invalid Shard is **4010**.\n\n# 2023-10-05",
+      "tools": [
+        "search_discord_docs"
+      ],
+      "images": []
+    }
+  }
+}
